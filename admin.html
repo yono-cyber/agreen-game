@@ -98,15 +98,22 @@ function render(){
   $('hard').innerHTML=hard.length?hard.map(a=>{const p=Math.round(a.ng/a.n*100);return `<tr><td>${esc(a.q)}<br><span class="muted">正解：${esc(a.c)}</span></td><td class="n">${a.n}</td><td class="n">${a.ng}</td><td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="n">${p}%</span></div></td></tr>`}).join(''):'<tr><td colspan="4" class="muted">まだ十分なデータがありません。</td></tr>';
   $('recent').innerHTML=rows.slice(-40).reverse().map(r=>`<tr><td class="hide-s">${fmt(r[0])}</td><td>${esc(nm(r[1]))}</td><td>${esc(r[2])}</td><td>${esc(r[4])}</td><td class="${r[5]==='正解'?'ok':r[5]==='不正解'?'ng':''}">${esc(r[5]||'')}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">まだ記録がありません。</td></tr>';
 }
+function jsonp(url){return new Promise((res,rej)=>{const cb='agcb'+Date.now()+Math.floor(Math.random()*1e4);const sc=document.createElement('script');const t=setTimeout(()=>{cleanup();rej(new Error('timeout'))},15000);
+  function cleanup(){clearTimeout(t);delete window[cb];sc.remove()}
+  window[cb]=d=>{cleanup();res(d)};sc.onerror=()=>{cleanup();rej(new Error('load'))};sc.src=url+(url.includes('?')?'&':'?')+'callback='+cb+'&_='+Date.now();document.head.appendChild(sc)})}
 async function load(){
   const url=$('url').value.trim(),key=$('key').value;
   if(!url){$('state').textContent='データURLを入れてください。';return}
   try{localStorage.setItem('agadm-url',url);localStorage.setItem('agadm-key',key)}catch(e){}
   $('state').textContent='読み込み中…';
-  try{const r=await fetch(url+(url.includes('?')?'&':'?')+'key='+encodeURIComponent(key));const j=await r.json();
-    if(j.error){$('state').textContent='パスワードが違います。';return}
-    rows=j.rows||[];isSample=false;open=null;render();$('state').textContent=`${rows.length}件の記録を読み込みました（${new Date().toLocaleTimeString('ja-JP')}）`;
-  }catch(e){$('state').textContent='読み込めませんでした。URLとウェブアプリの公開設定（アクセス：全員）を確認してください。'}
+  const q=url+(url.includes('?')?'&':'?')+'key='+encodeURIComponent(key);
+  let j=null,err='';
+  try{j=await jsonp(q)}catch(e){err='jsonp:'+e.message}
+  if(!j){try{const r=await fetch(q);j=await r.json()}catch(e){err+=' / fetch:'+e.message}}
+  if(!j){$('state').textContent='読み込めませんでした（'+err+'）。Apps Scriptを最新のコードに更新して、新バージョンでデプロイし直してください。';return}
+  if(j.error==='key'){$('state').textContent='パスワードが違います。Apps Scriptの KEY と同じものを入れてください。';return}
+  if(j.error){$('state').textContent='スクリプトでエラー：'+(j.message||j.error);return}
+  rows=j.rows||[];isSample=false;open=null;render();$('state').textContent=`${rows.length}件の記録を読み込みました（${new Date().toLocaleTimeString('ja-JP')}）`;
 }
 $('load').onclick=load;
 $('sampleBtn').onclick=()=>{rows=sample();isSample=true;open=null;render();$('state').innerHTML='<span class="sample">サンプルデータ</span> 実際の記録ではありません。';};
