@@ -98,7 +98,7 @@ main{padding:6px 8px calc(150px + env(safe-area-inset-bottom))}
       <button id="bQ">クエスト（あと3回）</button>
       <button id="bS">光合成して1日休む（体力+15）</button>
       <button id="bM">次の街へ移動</button>
-      <button id="bB" class="ghost">オフセット・ガチャ</button>
+      <button id="bB" class="ghost">ガチャ・お店</button>
     </div>
     <div class="lcd log" id="log" aria-live="polite"></div>
   </div>
@@ -174,6 +174,12 @@ GACHA.shoes.r.push(...[["N", "ビーチサンダル", 5, "PH", {"s": "sandal", "
 GACHA.car.r.push(...[["SR", "ジープニー", 600, "PH", {"v": "jeepney", "c": "#e0b000", "c2": "#c0392b"}], ["N", "スクーター", 150, "VN", {"v": "scooter", "c": "#d81b2c"}], ["R", "レモーク（バイクタクシー）", 330, "KH", {"v": "remorque", "c": "#1565c0", "c2": "#ffd400"}], ["R", "トゥクトゥク", 350, "TH", {"v": "tuktuk", "c": "#1565c0", "c2": "#ffd400"}], ["R", "オートリキシャ", 300, "IN", {"v": "rickshaw", "c": "#2e7d32", "c2": "#ffd400"}], ["SSR", "ロードトレイン（超長いトラック）", 2000, "AU", {"v": "roadtrain", "c": "#c0392b", "c2": "#b0bec5"}]]);
 GACHA.bike.r.push(...[["R", "ペディキャブ", 80, "PH", {"v": "pedicab", "c": "#2196f3"}], ["R", "シクロ", 70, "VN", {"v": "cyclo", "c": "#c0392b"}], ["R", "サイクルリキシャ", 75, "IN", {"v": "crickshaw", "c": "#ffd400"}]]);
 GACHA.hat={n:'帽子',why:'製造時の排出（仮）',r:[["N", "麦わら帽子", 3, null, {"h": "straw", "c": "#f2d78a"}], ["R", "安全ヘルメット", 6, null, {"h": "helmet", "c": "#fff", "t": "安全", "tc": "#2e7d32"}], ["SR", "GCキャップ", 8, null, {"h": "cap", "c": "#1b5e20", "t": "GC"}], ["N", "バスケのヘッドバンド", 2, "PH", {"h": "band", "c": "#fff"}], ["N", "ノンラー（すげ笠）", 3, "VN", {"h": "nonla", "c": "#f3e1a6"}], ["N", "頭に巻いたクロマー", 2, "KH", {"h": "band", "c": "#c0392b", "c2": "#fff"}], ["R", "ムエタイのモンコン", 4, "TH", {"h": "mongkon", "c": "#d81b2c"}], ["R", "ターバン", 5, "IN", {"h": "turban", "c": "#ff9800"}], ["SSR", "宝石つきのターバン", 9, "IN", {"h": "turban", "c": "#c0392b", "c2": "#ffd400"}], ["N", "ブッシュハット", 4, "AU", {"h": "bush", "c": "#8d6e63"}], ["R", "コルクハット", 5, "AU", {"h": "cork", "c": "#a1887f"}]]};
+{const BASE={clothes:{N:7,R:14,SR:28,SSR:60},shoes:{N:4,R:8,SR:14,SSR:30},hat:{N:2,R:4,SR:8,SSR:20}};
+ for(const k in BASE)GACHA[k].r.forEach((x,i)=>{x[2]=Math.round(BASE[k][x[0]]*(0.85+((i*37)%31)/100))});
+ const V={'三輪車':30,'ママチャリ（カゴ付き）':45,'電動アシスト自転車':90,'ロードバイク':140,'竹フレーム自転車':220,'ペディキャブ':70,'シクロ':65,'サイクルリキシャ':70,
+  '軽トラ':450,'中古セダン':650,'電気自動車':1100,'スーパーカー':2200,'ポンコツ軽自動車':250,'木炭自動車':500,'キャンピングカー':1500,'水素自動車':1800,
+  'ジープニー':900,'スクーター':180,'レモーク（バイクタクシー）':400,'トゥクトゥク':420,'オートリキシャ':380,'ロードトレイン（超長いトラック）':3000};
+ for(const k of ['bike','car'])GACHA[k].r.forEach(x=>{if(V[x[1]])x[2]=V[x[1]]});}
 const CB='M33 62Q60 54 87 62L89 89Q60 96 31 89Z',CD='M33 62Q60 54 87 62L95 101Q60 109 25 101Z';
 const DRAW={
  clothes:p=>{const base=p.dress?CD:CB;let o=`<path d="${base}" fill="${p.c}" ${p.sheer?'fill-opacity=".6"':''} stroke="#16231c" stroke-width="1.5"/>`;const c2=p.c2||'#fff';
@@ -1457,7 +1463,7 @@ function cquest(title,next){
   modal(title,`<p>【${CI[C].name}】${q[0]}</p>`,order.map(i=>({t:q[1][i],g:1,f:()=>{
     track({t:'国別',qi:C+qi,q:q[0],ok:i===q[2],a:q[1][i],c:q[1][q[2]]});
     if(i===q[2]){S.cq.push(C+qi);const v=rw(15,35);S.cr+=v;log(`${CI[C].name}のクエスト正解！ +${kg(v)}`,'good');render();modal('正解！クレジット獲得',`<p>${q[3]}</p><p><b>+${kg(v)}</b>（いま ${kg(S.cr)}）</p>`,[{t:'続ける',f:next}])}
-    else{log(`${CI[C].name}のクエスト不正解`,'bad');render();modal('不正解…',`<p>正解は「${q[1][q[2]]}」。${q[3]}</p><p>間違えた問題は、またあとで出ます。</p>`,[{t:'続ける',f:next}])}
+    else{log(`${CI[C].name}のクエスト不正解`,'bad');const F=fine();render();modal('不正解…',`<p>正解は「${q[1][q[2]]}」。${q[3]}</p>${F}<p>間違えた問題は、またあとで出ます。</p>`,[{t:'続ける',f:next}])}
   }})));
 }
 function cevent(){
@@ -1472,7 +1478,7 @@ function arrival(next){
   modal(`ご当地クエスト：${p}`,`<p>${q}</p>`,opts.map(o=>({t:o,g:1,f:()=>{
     track({t:'ご当地',qi:-1,q:q,ok:o===d[0],a:o,c:d[0]});
     if(o===d[0]){const v=rw(15,35);S.cr+=v;log(`${p}のご当地クエスト正解！ +${kg(v)}`,'good');render();modal('正解！クレジット獲得',`<p>${exp}</p><p><b>+${kg(v)}</b>（いま ${kg(S.cr)}）</p>`,[{t:'続ける',f:next}])}
-    else{log(`${p}のご当地クエスト不正解`,'bad');modal('不正解…',`<p>正解は「${d[0]}」。${exp}</p>`,[{t:'続ける',f:next}])}
+    else{log(`${p}のご当地クエスト不正解`,'bad');const F=fine();render();modal('不正解…',`<p>正解は「${d[0]}」。${exp}</p>${F}`,[{t:'続ける',f:next}])}
   }})));
 }
 function endDay(){
@@ -1500,7 +1506,8 @@ const EV=[
   ()=>{S.ns=Math.max(0,S.ns-1);log('雨が降った。藻なのでうれしい','good');render()},
   ()=>{const v=Math.round(S.cr*.2*100)/100;if(v>0){S.cr-=v;log(`監査で二重計上の疑い。クレジットの20%（${kg(v)}）が取り消された`,'bad')}else log('何も起きなかった。いい天気だ');render()},
 ];
-const MULT=()=>1+S.loc/8;
+const MULT=()=>1+Math.min(S.loc,46)/15+Math.max(0,S.loc-46)/25;
+const fine=()=>{const v=Math.min(S.cr,Math.round((3+Math.random()*5)*MULT()));S.cr=Math.round((S.cr-v)*100)/100;if(v>0)log(`不正解の審査手数料 −${kg(v)}`,'bad');return v>0?`<p><b>審査手数料として −${kg(v)}</b>（いま ${kg(S.cr)}）</p>`:''};
 const rw=(a,b)=>Math.round((a+Math.random()*(b-a))*MULT());
 function evx(title,text,kind,apply){
   const col=kind==='good'?'#2a7a24':kind==='bad'?'#b0241a':'#16231c';
@@ -1578,8 +1585,8 @@ function quest(){
       modal('正解！クレジット獲得',`<p>${q[3]}</p><p><b>+${kg(v)}</b>（いま ${kg(S.cr)}）</p>${GL}`,[{t:'続ける',f:render}]);
     }else{
       S.asked=S.asked.filter(x=>x!==qi);S.cool[qi]=S.day;
-      log('不正解。方法論の適用条件を満たさず、クレジットはもらえなかった','bad');render();
-      modal('不正解…',`<p>正解は「${q[1][q[2]]}」。${q[3]}</p><p>間違えた問題は、また別の日に出ます。</p>${GL}`,[{t:'続ける',f:render}]);
+      log('不正解。方法論の適用条件を満たさず、クレジットはもらえなかった','bad');const F=fine();render();
+      modal('不正解…',`<p>正解は「${q[1][q[2]]}」。${q[3]}</p>${F}<p>間違えた問題は、また別の日に出ます。</p>${GL}`,[{t:'続ける',f:render}]);
     }
   }})));
 }
@@ -1650,8 +1657,14 @@ function airport(km,go,from='鹿児島空港',to='那覇'){
 }
 function pool(k){const C=ct(S.loc),r=GACHA[k].r.map((x,i)=>i);const loc=r.filter(i=>GACHA[k].r[i][3]===C);return loc.length?loc:r.filter(i=>!GACHA[k].r[i][3])}
 function shop(){
-  const C=ct(S.loc),ab=C!=='JP';
-  modal(ab?`${CI[C].name}限定ガチャ`:'オフセット・ガチャ',`<p>何が出るかはお楽しみ。${ab?`いまは${CI[C].name}ならではのアイテムが出ます（その国のアイテムがない種類は、いつものアイテム）。`:''}出たものの製造時の排出をその場でオフセットします。<b>当たったものの排出がクレジットを上回ったら即死。</b></p><p>使えるクレジット：${kg(S.cr)}</p>`,[...Object.entries(GACHA).map(([k,g])=>{const P=pool(k),c=P.map(i=>g.r[i][2]),loc=P.some(i=>g.r[i][3]);return {t:`${g.n}ガチャ${loc?'（'+CI[C].name+'）':''}（${kg(Math.min(...c))}〜${kg(Math.max(...c))}）${S.wear[k]!=null?' ・引き直し':''}`,f:()=>pull(k)}}),{t:'やめる',g:1,f:render}]);
+  const C=ct(S.loc),ab=C!=='JP',G=['clothes','shoes','hat'];
+  modal(ab?`${CI[C].name}のお店`:'オフセット・ショップ',`<p><b>ガチャ</b>（服・靴・帽子）は何が出るかお楽しみ。${ab?`いまは${CI[C].name}ならではのアイテムが出ます。`:''}<b>乗り物</b>は選んで買えます。どれも製造時の排出をその場でオフセット。<b>足りないのに受け取ったら即死。</b></p><p>使えるクレジット：${kg(S.cr)}</p>`,[...G.map(k=>{const g=GACHA[k],P=pool(k),c=P.map(i=>g.r[i][2]),loc=P.some(i=>g.r[i][3]);return {t:`${g.n}ガチャ${loc?'（'+CI[C].name+'）':''}（${kg(Math.min(...c))}〜${kg(Math.max(...c))}）`,f:()=>pull(k)}}),{t:'乗り物を選んで買う（自転車・車）',f:vshop},{t:'やめる',g:1,f:render}]);
+}
+function vshop(){
+  const C=ct(S.loc),L=[];
+  for(const k of ['bike','car'])GACHA[k].r.forEach((x,i)=>{if(!x[3]||x[3]===C)L.push([k,i,x])});
+  L.sort((a,b)=>a[2][2]-b[2][2]);
+  modal('乗り物ショップ',`<p>値段（製造時の排出）を見て、選んで買えます。高いものほど、がんばって貯めたかいがあるはず。いま ${kg(S.cr)}</p>`,[...L.map(([k,i,x])=>({t:`<span style="color:${RC[x[0]]}">${x[0]}</span> ${x[1]}（${kg(x[2])}）${S.wear[k]===i?' ・乗ってる':''}${x[3]?'（'+CI[x[3]].name+'限定）':''}`,dis:S.wear[k]===i||S.cr<x[2],f:()=>{if(!pay(x[2],x[1]))return;S.wear[k]=i;S.own[k]=1;render();log(`${x[1]}を買った！`,'good');modal(`${x[1]}を買った！`,`<div style="display:grid;place-items:center"><svg viewBox="0 0 120 120" width="200" height="200" aria-hidden="true">${inner()}</svg></div><p>製造時の排出 ${kg(x[2])} をオフセットしました。${x[0]==='SSR'?'がんばって貯めたかいがあった！':''}</p>`,[{t:'閉じる',f:render}])}})),{t:'もどる',g:1,f:shop}]);
 }
 function pull(k){
   const g=GACHA[k],P=pool(k),w=P.map(i=>({N:30,R:18,SR:9,SSR:3})[g.r[i][0]]);let x=Math.random()*w.reduce((a,b)=>a+b),j=0;while(x>=w[j]){x-=w[j];j++}const v=P[j];
