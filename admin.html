@@ -71,7 +71,7 @@ const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const nm=p=>NAMES[p]||p;
 const fmt=t=>{const d=new Date(t);return isNaN(d)?esc(t):`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 let rows=[],open=null,isSample=false;
-try{$('url').value=localStorage.getItem('agadm-url')||'';$('key').value=localStorage.getItem('agadm-key')||''}catch(e){}
+try{$('url').value=localStorage.getItem('agadm-url')||'https://script.google.com/a/macros/green-carbon.inc/s/AKfycbyoq1-iLN_0RM3fUJM5j5LOK3WcuNxt658P36NP0_nKXO5-M3q6x2h-YMxrcN_EOpw5sg/exec';$('key').value=localStorage.getItem('agadm-key')||''}catch(e){}
 function sample(){
   const ps=Object.keys(NAMES).filter(p=>p!=='guest'),qs=['「Scope2」とは？','JCM（二国間クレジット制度）とは？','次のうち、Scope3に当たるのは？','GX-ETSの対象となる事業者は？','「追加性」とは？','メタンの温室効果は、CO₂の何倍？','中干し期間の延長は、なぜメタンを減らせる？','「レジストリ」とは？'];
   const out=[];let t=Date.now()-86400000*3;
