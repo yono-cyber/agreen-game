@@ -169,9 +169,67 @@ const GACHA={
  bike:{n:'自転車',why:'製造時の排出（仮）',r:[['N','三輪車',65],['N','ママチャリ（カゴ付き）',90],['R','電動アシスト自転車',115],['SR','ロードバイク',130],['SSR','竹フレーム自転車',150]]},
  car:{n:'自家用車',why:'製造時の排出（仮）',r:[['N','軽トラ',300],['R','中古セダン',450],['SR','電気自動車',700],['SSR','スーパーカー',1200],['N','ポンコツ軽自動車',200],['R','木炭自動車',380],['SR','キャンピングカー',900],['SSR','水素自動車',1000]]}
 };
+GACHA.clothes.r.push(...[["N", "バスケのタンクトップ", 12, "PH", {"c": "#1f4fb5", "t": "23", "p": "hstripe", "c2": "#e0473c"}], ["R", "サリサリストアのエプロン", 15, "PH", {"c": "#f0f0f0", "p": "apron", "c2": "#ffd23f"}], ["SR", "バロン・タガログ", 30, "PH", {"c": "#f4ecd2", "sheer": 1, "p": "emb", "c2": "#9b8a5a"}], ["SSR", "マリア・クララのドレス", 45, "PH", {"c": "#f7d7e5", "dress": 1, "p": "emb", "c2": "#b05a86"}], ["N", "農作業の上着", 10, "VN", {"c": "#8a9a5b", "p": "coat", "c2": "#5f6b3a"}], ["R", "バーバー（南部の普段着）", 16, "VN", {"c": "#3b3b3b", "p": "emb", "c2": "#777"}], ["SR", "アオザイ", 32, "VN", {"c": "#f5f5f5", "dress": 1, "p": "flower", "c2": "#6cb4e4"}], ["SSR", "阮朝の宮廷衣装", 50, "VN", {"c": "#f2c230", "dress": 1, "p": "gold", "c2": "#c0392b"}], ["N", "クロマー柄のシャツ", 10, "KH", {"c": "#c0392b", "p": "check", "c2": "#fff"}], ["R", "サンポット（巻きスカート）", 18, "KH", {"c": "#7b3fa0", "dress": 1, "p": "hstripe", "c2": "#e0b000"}], ["SSR", "アプサラの衣装", 45, "KH", {"c": "#e0b000", "dress": 1, "p": "gold", "c2": "#c0392b", "sash": "#c0392b"}], ["N", "ムエタイのショーツ", 10, "TH", {"c": "#d81b2c", "t": "MUAY THAI", "ts": 6}], ["R", "ゾウ柄のタイパンツ", 14, "TH", {"c": "#2b3a8f", "p": "elephant", "c2": "#f2c230"}], ["SR", "タイシルクのシャツ", 28, "TH", {"c": "#6a1b9a", "p": "emb", "c2": "#e0b000"}], ["SSR", "チュット・タイ（伝統衣装）", 45, "TH", {"c": "#e0b000", "dress": 1, "p": "gold", "c2": "#8b0000", "sash": "#8b0000"}], ["N", "クルタ", 12, "IN", {"c": "#f4a259", "p": "emb", "c2": "#fff"}], ["R", "ルンギ", 10, "IN", {"c": "#2e7d32", "dress": 1, "p": "check", "c2": "#fff"}], ["SR", "シェルワニ", 35, "IN", {"c": "#f4ecd2", "p": "gold", "c2": "#c9a14a"}], ["SSR", "サリー", 45, "IN", {"c": "#e91e63", "dress": 1, "p": "gold", "c2": "#ffd400", "sash": "#ffd400"}], ["N", "ラッシュガード", 14, "AU", {"c": "#0277bd", "p": "hstripe", "c2": "#4fc3f7"}], ["R", "オイルスキンコート", 25, "AU", {"c": "#5d4037", "p": "coat", "c2": "#d7ccc8"}], ["SR", "ライフセーバーのユニフォーム", 30, "AU", {"c": "#ffd400", "p": "hstripe", "c2": "#d81b2c", "t": "PATROL", "tc": "#d81b2c", "ts": 7}], ["SSR", "カンガルーの着ぐるみ", 55, "AU", {"c": "#b5763a", "p": "fur", "c2": "#e0b48a"}]]);
+GACHA.shoes.r.push(...[["N", "ビーチサンダル", 5, "PH", {"s": "sandal", "c": "#2196f3"}], ["R", "田んぼの長靴", 9, "PH", {"s": "boot", "c": "#1b5e20"}], ["SR", "バスケットシューズ", 16, "PH", {"s": "sneaker", "c": "#fff", "c2": "#1f4fb5"}], ["N", "タイヤサンダル", 6, "VN", {"s": "tire"}], ["R", "ビーズ刺しゅうのサンダル", 10, "VN", {"s": "sandal", "c": "#e91e63", "c2": "#ffd400"}], ["N", "編みのサンダル", 5, "KH", {"s": "woven", "c": "#c9a45c"}], ["R", "泥よけブーツ", 8, "KH", {"s": "boot", "c": "#6d4c41"}], ["N", "ゴムサンダル", 5, "TH", {"s": "sandal", "c": "#4caf50"}], ["R", "ゾウ柄スニーカー", 12, "TH", {"s": "sneaker", "c": "#2b3a8f", "c2": "#f2c230"}], ["N", "チャッパル", 5, "IN", {"s": "sandal", "c": "#8d6e63", "c2": "#5d4037"}], ["SR", "モジャリ（刺しゅう靴）", 14, "IN", {"s": "curl", "c": "#c0392b", "c2": "#ffd400"}], ["N", "ビーサン（現地では「トングス」）", 5, "AU", {"s": "sandal", "c": "#ffd400", "c2": "#16231c"}], ["R", "ムートンブーツ", 18, "AU", {"s": "mouton", "c": "#d7a86e"}], ["SR", "牧場のワークブーツ", 15, "AU", {"s": "boot", "c": "#5d4037"}]]);
+GACHA.car.r.push(...[["SR", "ジープニー", 600, "PH", {"v": "jeepney", "c": "#e0b000", "c2": "#c0392b"}], ["N", "スクーター", 150, "VN", {"v": "scooter", "c": "#d81b2c"}], ["R", "レモーク（バイクタクシー）", 330, "KH", {"v": "remorque", "c": "#1565c0", "c2": "#ffd400"}], ["R", "トゥクトゥク", 350, "TH", {"v": "tuktuk", "c": "#1565c0", "c2": "#ffd400"}], ["R", "オートリキシャ", 300, "IN", {"v": "rickshaw", "c": "#2e7d32", "c2": "#ffd400"}], ["SSR", "ロードトレイン（超長いトラック）", 2000, "AU", {"v": "roadtrain", "c": "#c0392b", "c2": "#b0bec5"}]]);
+GACHA.bike.r.push(...[["R", "ペディキャブ", 80, "PH", {"v": "pedicab", "c": "#2196f3"}], ["R", "シクロ", 70, "VN", {"v": "cyclo", "c": "#c0392b"}], ["R", "サイクルリキシャ", 75, "IN", {"v": "crickshaw", "c": "#ffd400"}]]);
+GACHA.hat={n:'帽子',why:'製造時の排出（仮）',r:[["N", "麦わら帽子", 3, null, {"h": "straw", "c": "#f2d78a"}], ["R", "安全ヘルメット", 6, null, {"h": "helmet", "c": "#fff", "t": "安全", "tc": "#2e7d32"}], ["SR", "GCキャップ", 8, null, {"h": "cap", "c": "#1b5e20", "t": "GC"}], ["N", "バスケのヘッドバンド", 2, "PH", {"h": "band", "c": "#fff"}], ["N", "ノンラー（すげ笠）", 3, "VN", {"h": "nonla", "c": "#f3e1a6"}], ["N", "頭に巻いたクロマー", 2, "KH", {"h": "band", "c": "#c0392b", "c2": "#fff"}], ["R", "ムエタイのモンコン", 4, "TH", {"h": "mongkon", "c": "#d81b2c"}], ["R", "ターバン", 5, "IN", {"h": "turban", "c": "#ff9800"}], ["SSR", "宝石つきのターバン", 9, "IN", {"h": "turban", "c": "#c0392b", "c2": "#ffd400"}], ["N", "ブッシュハット", 4, "AU", {"h": "bush", "c": "#8d6e63"}], ["R", "コルクハット", 5, "AU", {"h": "cork", "c": "#a1887f"}]]};
+const CB='M33 62Q60 54 87 62L89 89Q60 96 31 89Z',CD='M33 62Q60 54 87 62L95 101Q60 109 25 101Z';
+const DRAW={
+ clothes:p=>{const base=p.dress?CD:CB;let o=`<path d="${base}" fill="${p.c}" ${p.sheer?'fill-opacity=".6"':''} stroke="#16231c" stroke-width="1.5"/>`;const c2=p.c2||'#fff';
+  if(p.p==='stripe')o+=`<path d="M42 60V92M52 58V94M62 58V95M72 58V94M82 60V92" stroke="${c2}" stroke-width="3"/>`;
+  if(p.p==='hstripe')o+=`<path d="M32 70H88M31 80H89" stroke="${c2}" stroke-width="4"/>`;
+  if(p.p==='check')o+=`<path d="M42 60V93M54 58V95M66 58V95M78 60V93M32 68H88M31 78H89M31 88H89" stroke="${c2}" stroke-width="2.5" opacity=".8"/>`;
+  if(p.p==='dots')o+=`<g fill="${c2}"><circle cx="42" cy="70" r="3"/><circle cx="58" cy="76" r="3"/><circle cx="74" cy="70" r="3"/><circle cx="50" cy="86" r="3"/><circle cx="68" cy="86" r="3"/></g>`;
+  if(p.p==='flower')o+=`<g fill="${c2}"><circle cx="42" cy="72" r="4"/><circle cx="62" cy="82" r="5"/><circle cx="80" cy="70" r="4"/><circle cx="48" cy="88" r="3"/></g>`;
+  if(p.p==='emb')o+=`<path d="M52 59L56 92M68 59L64 92M45 70q15 6 30 0M45 80q15 6 30 0" stroke="${c2}" stroke-width="1.5" fill="none"/>`;
+  if(p.p==='elephant')o+=`<g fill="${c2}"><ellipse cx="44" cy="76" rx="6" ry="4"/><ellipse cx="68" cy="84" rx="6" ry="4"/><ellipse cx="74" cy="68" rx="5" ry="3.5"/><path d="M38 76q-3 4 0 7M62 84q-3 4 0 7" stroke="${c2}" stroke-width="1.5" fill="none"/></g>`;
+  if(p.p==='apron')o+=`<rect x="44" y="64" width="32" height="28" rx="3" fill="${c2}" stroke="#16231c"/><rect x="54" y="74" width="12" height="7" fill="none" stroke="#16231c"/>`;
+  if(p.p==='fur')o+=`<path d="M46 76q14 12 28 0v12q-14 8-28 0z" fill="${c2}" stroke="#16231c"/><path d="M40 58l-4-10 8 6M80 58l4-10-8 6" fill="#b5763a" stroke="#16231c"/>`;
+  if(p.p==='gold')o+=`<path d="M60 58V95" stroke="${c2}" stroke-width="3"/><path d="M40 64h40M38 90h44" stroke="${c2}" stroke-width="2.5"/><circle cx="60" cy="74" r="3" fill="${c2}"/>`;
+  if(p.p==='coat')o+=`<path d="M60 58V95M54 60l6 10 6-10" stroke="${c2}" stroke-width="2" fill="none"/><rect x="40" y="78" width="10" height="6" fill="none" stroke="${c2}"/><rect x="70" y="78" width="10" height="6" fill="none" stroke="${c2}"/>`;
+  if(p.sash)o+=`<path d="M36 62L84 92" stroke="${p.sash}" stroke-width="6" opacity=".9"/>`;
+  if(p.t)o+=`<text x="60" y="${p.dress?86:80}" text-anchor="middle" font-size="${p.ts||9}" font-weight="900" fill="${p.tc||'#fff'}">${p.t}</text>`;
+  return o},
+ shoes:p=>{const two=f=>f(48)+f(75);
+  if(p.s==='sandal')return two(x=>`<ellipse cx="${x}" cy="107" rx="13" ry="4.5" fill="${p.c}" stroke="#16231c"/><path d="M${x-6} 106l6-6 6 6" stroke="${p.c2||'#fff'}" stroke-width="2.5" fill="none"/>`);
+  if(p.s==='tire')return two(x=>`<rect x="${x-13}" y="103" width="26" height="6" rx="2" fill="#2a2a2a" stroke="#000"/><path d="M${x-10} 106h4M${x-3} 106h4M${x+4} 106h4" stroke="#666"/><path d="M${x-6} 103l6-6 6 6" stroke="#2a2a2a" stroke-width="3" fill="none"/>`);
+  if(p.s==='boot')return two(x=>`<path d="M${x-9} 90h18v14h5v5h-28z" fill="${p.c}" stroke="#16231c"/>`);
+  if(p.s==='sneaker')return two(x=>`<ellipse cx="${x}" cy="105" rx="13" ry="6" fill="${p.c}" stroke="#16231c"/><path d="M${x-9} 106q9-5 18-2" stroke="${p.c2||'#e0473c'}" stroke-width="2.5" fill="none"/>`);
+  if(p.s==='curl')return two(x=>`<path d="M${x-12} 108q0-7 10-7h8q8 0 10-6q2 7-4 13z" fill="${p.c}" stroke="#16231c"/><path d="M${x-6} 104h10" stroke="${p.c2||'#ffd400'}" stroke-width="2"/>`);
+  if(p.s==='mouton')return two(x=>`<path d="M${x-10} 88h18q2 0 2 3v12q6 0 6 4v2h-28z" fill="${p.c}" stroke="#16231c"/><path d="M${x-10} 90h20" stroke="#fff" stroke-width="3"/>`);
+  if(p.s==='woven')return two(x=>`<ellipse cx="${x}" cy="107" rx="13" ry="4.5" fill="${p.c}" stroke="#16231c"/><path d="M${x-8} 105l4 4M${x-2} 105l4 4M${x+4} 105l4 4" stroke="${p.c2||'#7a5a20'}"/>`);
+  return ''},
+ hat:p=>{
+  if(p.h==='straw')return `<ellipse cx="60" cy="15" rx="32" ry="5" fill="${p.c}" stroke="#16231c"/><path d="M45 15q0-13 15-13t15 13" fill="${p.c}" stroke="#16231c"/><path d="M45 12h30" stroke="${p.c2||'#c0392b'}" stroke-width="3"/>`;
+  if(p.h==='helmet')return `<path d="M40 17q0-17 20-17t20 17z" fill="${p.c}" stroke="#16231c"/><rect x="36" y="15" width="48" height="4" rx="2" fill="${p.c}" stroke="#16231c"/>${p.t?`<text x="60" y="13" text-anchor="middle" font-size="7" font-weight="900" fill="${p.tc||'#16231c'}">${p.t}</text>`:''}`;
+  if(p.h==='cap')return `<path d="M42 16q0-15 18-15t18 15z" fill="${p.c}" stroke="#16231c"/><path d="M74 15q14 0 16 4H74z" fill="${p.c}" stroke="#16231c"/>${p.t?`<text x="60" y="13" text-anchor="middle" font-size="7" font-weight="900" fill="${p.tc||'#fff'}">${p.t}</text>`:''}`;
+  if(p.h==='nonla')return `<path d="M60 -6L96 17Q60 23 24 17Z" fill="${p.c}" stroke="#16231c"/><path d="M60 -6L42 18M60 -6L78 18M60 -6L60 20" stroke="#c9a24a" stroke-width="1"/>`;
+  if(p.h==='band')return `<path d="M38 12q22-8 44 0v6q-22-6-44 0z" fill="${p.c}" stroke="#16231c"/>${p.c2?`<path d="M44 12v6M52 10v6M60 9v6M68 10v6M76 12v6" stroke="${p.c2}" stroke-width="2"/>`:''}<path d="M82 14l8 6-2 3-8-4" fill="${p.c}" stroke="#16231c"/>`;
+  if(p.h==='mongkon')return `<ellipse cx="60" cy="13" rx="22" ry="5" fill="none" stroke="${p.c}" stroke-width="4"/><path d="M38 13q-10-6-6-14" stroke="${p.c}" stroke-width="3" fill="none"/><circle cx="32" cy="-1" r="2.5" fill="${p.c}"/>`;
+  if(p.h==='turban')return `<path d="M38 16q-2-18 22-18t22 18q-22-6-44 0z" fill="${p.c}" stroke="#16231c"/><path d="M42 10q18-10 36 0M44 4q14-6 30 0" stroke="${p.c2||'#fff'}" stroke-width="1.5" fill="none"/><circle cx="60" cy="8" r="3" fill="#e0b000" stroke="#16231c"/>`;
+  if(p.h==='cork')return `<ellipse cx="60" cy="15" rx="30" ry="5" fill="${p.c}" stroke="#16231c"/><path d="M46 15q0-12 14-12t14 12" fill="${p.c}" stroke="#16231c"/>${[34,44,54,66,76,86].map(x=>`<path d="M${x} 17v9" stroke="#16231c"/><rect x="${x-2}" y="25" width="4" height="6" rx="1" fill="#c9a06a" stroke="#16231c" stroke-width=".7"/>`).join('')}`;
+  if(p.h==='bush')return `<path d="M28 17q32-10 64 0q-4 4-12 2H40q-8 2-12-2z" fill="${p.c}" stroke="#16231c"/><path d="M44 16q0-14 16-14t16 14" fill="${p.c}" stroke="#16231c"/><path d="M76 12l6-8" stroke="#d9a400" stroke-width="2"/>`;
+  return ''},
+ car:p=>{const wh=(a,b)=>`<circle cx="${a}" cy="107" r="4"/><circle cx="${b}" cy="107" r="4"/>`;
+  if(p.v==='jeepney')return `<path d="M0 106V94l4-6h28l4 6v12z" fill="${p.c}" stroke="#16231c"/><path d="M2 98h32" stroke="${p.c2}" stroke-width="3"/><path d="M6 89h7v5H6zM16 89h7v5h-7zM26 89h6v5h-6z" fill="#9ad0e6" stroke="#16231c" stroke-width=".7"/><path d="M33 88l4-5" stroke="#c9a14a" stroke-width="2"/>${wh(8,28)}`;
+  if(p.v==='tuktuk')return `<path d="M4 106V96h24l6 10z" fill="${p.c}" stroke="#16231c"/><path d="M2 96q14-12 30 0" fill="${p.c2}" stroke="#16231c"/><circle cx="8" cy="107" r="4"/><circle cx="26" cy="107" r="4"/><circle cx="33" cy="107" r="3"/>`;
+  if(p.v==='remorque')return `<rect x="2" y="94" width="22" height="12" fill="${p.c}" stroke="#16231c"/><path d="M0 94q12-10 26 0" fill="${p.c2}" stroke="#16231c"/><path d="M24 104h8" stroke="#16231c" stroke-width="2"/><circle cx="33" cy="103" r="3" fill="#333"/><circle cx="13" cy="107" r="4"/><circle cx="36" cy="108" r="3"/>`;
+  if(p.v==='rickshaw')return `<path d="M4 106V92q14-10 28 0v14z" fill="${p.c}" stroke="#16231c"/><path d="M4 96h28" stroke="${p.c2}" stroke-width="3"/><circle cx="10" cy="107" r="4"/><circle cx="28" cy="107" r="4"/>`;
+  if(p.v==='scooter')return `<path d="M6 104h20l4-8h-6l-2 6H12z" fill="${p.c}" stroke="#16231c"/><path d="M28 96l-2-8h4" stroke="#16231c" stroke-width="2" fill="none"/><rect x="10" y="98" width="10" height="4" fill="#333"/>${wh(8,28)}`;
+  if(p.v==='roadtrain')return `<rect x="-8" y="92" width="14" height="14" fill="${p.c2}" stroke="#16231c"/><rect x="8" y="92" width="14" height="14" fill="${p.c2}" stroke="#16231c"/><path d="M24 106V94h8l4 5v7z" fill="${p.c}" stroke="#16231c"/><circle cx="-2" cy="107" r="3"/><circle cx="14" cy="107" r="3"/><circle cx="30" cy="107" r="4"/>`;
+  return ''},
+ bike:p=>{const wh=(x,r)=>`<circle cx="${x}" cy="108" r="${r}" fill="none" stroke="#16231c" stroke-width="2.5"/>`;
+  if(p.v==='cyclo')return `${wh(90,6)}${wh(104,6)}${wh(116,5)}<path d="M86 100h22v-10h-22z" fill="${p.c}" stroke="#16231c"/><path d="M108 100l8 8M112 92l4-4" stroke="#16231c" stroke-width="2"/>`;
+  if(p.v==='pedicab')return `${wh(92,7)}${wh(112,7)}<path d="M100 104h18V90h-14z" fill="${p.c}" stroke="#16231c"/><path d="M92 108l8-10h-6" stroke="#16231c" stroke-width="2" fill="none"/>`;
+  if(p.v==='crickshaw')return `${wh(90,7)}${wh(110,7)}<path d="M98 100q8-16 20-6v8h-20z" fill="${p.c}" stroke="#16231c"/><path d="M90 108l8-10M90 108l-4-10h5" stroke="#16231c" stroke-width="2" fill="none"/>`;
+  return ''}
+};
+
 const W5=[35,30,18,12,5],W4=[45,30,18,7];
 const RC={N:'#7a8a7d',R:'#2f7fd6',SR:'#a33ad8',SSR:'#e0a400'};
 function gear(k,v,b){
+ const it=GACHA[k]&&GACHA[k].r[v];if(it&&it[4])return DRAW[k](it[4]);
  if(k==='clothes'){const base='M33 62Q60 54 87 62L89 89Q60 96 31 89Z';
   return [`<path d="${base}" fill="#fff" stroke="#16231c" stroke-width="1.5"/><text x="60" y="80" text-anchor="middle" font-size="8" font-weight="700" fill="#e0473c">I♥CO₂</text>`,
   `<path d="${base}" fill="#24408e" stroke="#16231c" stroke-width="1.5"/><path d="M40 61V91M80 61V91" stroke="#fff" stroke-width="3"/><path d="M60 58V94" stroke="#cfd6e6" stroke-width="1.5"/><text x="60" y="80" text-anchor="middle" font-size="6" fill="#fff">3-B 藻田</text>`,
@@ -206,7 +264,7 @@ function gear(k,v,b){
   `<path d="M1 106v-6l9-7h16l11 7v6z" fill="#2f6fe0" stroke="#16231c"/><text x="18" y="104" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">H₂</text><circle cx="9" cy="107" r="4"/><circle cx="29" cy="107" r="4"/>`][v]}
  return '';
 }
-function inner(){const w=S.wear;return `<ellipse cx="60" cy="112" rx="34" ry="5" fill="#0002"/>${w.car!=null?gear('car',w.car):''}${w.bike!=null?gear('bike',w.bike):''}<image href="${AGREEN}" x="0" y="10" width="120" height="99"/>${w.clothes!=null?gear('clothes',w.clothes):''}${w.shoes!=null?gear('shoes',w.shoes):''}`}
+function inner(){const w=S.wear;return `<ellipse cx="60" cy="112" rx="34" ry="5" fill="#0002"/>${w.car!=null?gear('car',w.car):''}${w.bike!=null?gear('bike',w.bike):''}<image href="${AGREEN}" x="0" y="10" width="120" height="99"/>${w.clothes!=null?gear('clothes',w.clothes):''}${w.shoes!=null?gear('shoes',w.shoes):''}${w.hat!=null?gear('hat',w.hat):''}`}
 const PHONE=()=>`<div style="margin:6px auto 0;width:min(270px,100%);border:9px solid #111;border-radius:30px;background:#fff;overflow:hidden;font-size:13px;color:#16231c"><div style="display:flex;justify-content:space-between;padding:4px 12px;font-size:11px;background:#f4f4f4"><span>9:41</span><span>●●● 4G</span></div><div style="padding:8px 12px;border-bottom:1px solid #ddd;font-weight:700">GreenCarbon 公式</div><div style="padding:10px 12px"><a href="https://green-carbon.co.jp/carbon-credits-journal-forum-2026/" target="_blank" rel="noopener" style="display:grid;place-items:center;aspect-ratio:16/9;border-radius:8px;background:linear-gradient(135deg,#0d3b2e,#1f7a4d);color:#fff;text-decoration:none;text-align:center;padding:10px;font-weight:700;line-height:1.4">Carbon Credits<br>Journal Forum 2026<span style="display:block;margin-top:8px;font-size:12px;font-weight:400;background:#fff;color:#0d3b2e;border-radius:99px;padding:4px 12px">特設サイトを開く ↗</span></a><p style="margin:8px 0 4px;font-weight:700;line-height:1.4">Carbon Credits Journal Forum 2026｜Asia Carbon Credits &amp; GX Rulemaking Summit</p><p style="margin:0;color:#555">2026年11月17日・東京ビッグサイト南展示棟</p><p style="margin:6px 0 0;font-size:11px;word-break:break-all"><a href="https://green-carbon.co.jp/carbon-credits-journal-forum-2026/" target="_blank" rel="noopener" style="color:#1f7a4d">https://green-carbon.co.jp/carbon-credits-journal-forum-2026/</a></p></div></div>`;
 const COVER=null;
 const Q=[
@@ -1590,11 +1648,13 @@ function airport(km,go,from='鹿児島空港',to='那覇'){
     {t:'やめる',g:1,f:render}
   ]);
 }
+function pool(k){const C=ct(S.loc),r=GACHA[k].r.map((x,i)=>i);const loc=r.filter(i=>GACHA[k].r[i][3]===C);return loc.length?loc:r.filter(i=>!GACHA[k].r[i][3])}
 function shop(){
-  modal('オフセット・ガチャ',`<p>何が出るかはお楽しみ。出たものの製造時の排出をその場でオフセットします。<b>当たったものの排出がクレジットを上回ったら即死。</b>ダサいほど安く、かっこいいほど重い。</p><p>使えるクレジット：${kg(S.cr)}</p>`,[...Object.entries(GACHA).map(([k,g])=>{const c=g.r.map(r=>r[2]);return {t:`${g.n}ガチャ（${kg(Math.min(...c))}〜${kg(Math.max(...c))}）${S.wear[k]!=null?' ・引き直し':''}`,f:()=>pull(k)}}),{t:'やめる',g:1,f:render}]);
+  const C=ct(S.loc),ab=C!=='JP';
+  modal(ab?`${CI[C].name}限定ガチャ`:'オフセット・ガチャ',`<p>何が出るかはお楽しみ。${ab?`いまは${CI[C].name}ならではのアイテムが出ます（その国のアイテムがない種類は、いつものアイテム）。`:''}出たものの製造時の排出をその場でオフセットします。<b>当たったものの排出がクレジットを上回ったら即死。</b></p><p>使えるクレジット：${kg(S.cr)}</p>`,[...Object.entries(GACHA).map(([k,g])=>{const P=pool(k),c=P.map(i=>g.r[i][2]),loc=P.some(i=>g.r[i][3]);return {t:`${g.n}ガチャ${loc?'（'+CI[C].name+'）':''}（${kg(Math.min(...c))}〜${kg(Math.max(...c))}）${S.wear[k]!=null?' ・引き直し':''}`,f:()=>pull(k)}}),{t:'やめる',g:1,f:render}]);
 }
 function pull(k){
-  const g=GACHA[k],w=g.r.map(r=>({N:30,R:18,SR:9,SSR:3})[r[0]]);let x=Math.random()*w.reduce((a,b)=>a+b),v=0;while(x>=w[v]){x-=w[v];v++}
+  const g=GACHA[k],P=pool(k),w=P.map(i=>({N:30,R:18,SR:9,SSR:3})[g.r[i][0]]);let x=Math.random()*w.reduce((a,b)=>a+b),j=0;while(x>=w[j]){x-=w[j];j++}const v=P[j];
   const [rar,name,cost]=g.r[v];
   if(!pay(cost,`${g.n}ガチャ「${name}」`))return;
   S.wear[k]=v;S.own[k]=1;render();
