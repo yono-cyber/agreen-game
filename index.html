@@ -1411,7 +1411,7 @@ function modal(title,body,opts,cls=''){
   $('box').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('ov').classList.remove('on');opts[b.dataset.i].f&&opts[b.dataset.i].f()});
   $('box').querySelector('button:not([disabled])')?.focus();
 }
-const LOG_URL='https://script.google.com/a/macros/green-carbon.inc/s/AKfycbyoq1-iLN_0RM3fUJM5j5LOK3WcuNxt658P36NP0_nKXO5-M3q6x2h-YMxrcN_EOpw5sg/exec';
+const LOG_URL='https://script.google.com/macros/s/AKfycbyoq1-iLN_0RM3fUJM5j5LOK3WcuNxt658P36NP0_nKXO5-M3q6x2h-YMxrcN_EOpw5sg/exec';
 function track(o){if(!LOG_URL)return;try{fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({p:pid()||'guest',day:S.day,pref:STOPS[S.loc][0],cr:Math.round(S.cr*100)/100,hp:S.hp},o))})}catch(e){}}
 function die(why){
   track({t:'ゲームオーバー',q:why});
