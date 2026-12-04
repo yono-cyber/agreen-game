@@ -443,11 +443,9 @@ function boot(){
   reset();
   const start=()=>{ready=true;render()};
   if(sv&&sv.S&&!sv.S.dead){
-    modal(p?`${p}さん、おかえりなさい`:'おかえりなさい',`<p>前回のつづき（${sv.S.day}日目・${STOPS[sv.S.loc][0]}・クレジット ${kg(sv.S.cr)}）から始めますか？</p>`,[
+    modal('つづきから遊びますか？',`<p>前回のつづき（${sv.S.day}日目・${STOPS[sv.S.loc][0]}・クレジット ${kg(sv.S.cr)}）から始めますか？</p>`,[
       {t:'つづきから',f:()=>{S=sv.S;if(sv.name)$('nm').value=sv.name;log('つづきから再開した','good');start()}},
       {t:'最初からやり直す',g:1,f:start}]);
-  }else if(p){
-    modal(`${p}さん、ようこそ！`,'<p>呼吸以外のCO₂を出したら死ぬAgreenくんと、47都道府県をまわる脱炭素くそげーです。クイズでクレジットを稼ぎ、乗る・買う・泊まる前にオフセットしてください。足りないと即死です。</p><p>途中でやめても、このURLで開けばつづきから遊べます。</p>',[{t:'はじめる',f:start}]);
   }else start();
 }
 addEventListener('hashchange',()=>location.reload());
