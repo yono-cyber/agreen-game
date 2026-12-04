@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Agreenくん 管理画面</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f3;--ink:#16231c;--sub:#5b6b60;--line:#dfe6da;--card:#fff;--moss:#3f9b3a;--red:#c83a2e;--chip:#eef4e8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "M PLUS Rounded 1c",system-ui,sans-serif}
+header{background:#0d2b2a;color:#eaf3e2;padding:16px max(4vw,14px)}
+h1{margin:0;font:400 24px/1.2 "DotGothic16",monospace;color:#b4e33d}
+.conn{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.conn input{font:15px inherit;padding:9px 10px;border-radius:8px;border:1px solid #2c5a55;background:#0a2221;color:#eaf3e2;flex:1 1 260px;min-height:44px}
+.conn input.k{flex:0 1 180px}
+button{font:700 15px inherit;min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:#b4e33d;color:#14210f;cursor:pointer}
+button.g{background:#2c5a55;color:#eaf3e2}
+.state{font-size:13px;color:#b9d2c6;margin-top:8px}
+main{max-width:1180px;margin:0 auto;padding:16px max(3vw,12px) 48px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:clamp(22px,4vw,32px);line-height:1.1}
+.kpi span{font-size:13px;color:var(--sub)}
+h2{font-size:18px;margin:26px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+select{font:15px inherit;min-height:40px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--sub);font-weight:700;background:#fafcf7}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.pl{cursor:pointer}tr.pl:hover td{background:#f4f9ef}
+.ok{color:var(--moss);font-weight:700}.ng{color:var(--red);font-weight:700}
+.bar{height:8px;background:#f1e1df;border-radius:4px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--red)}
+.det td{background:#fbfdf9;font-size:14px}
+.det ul{margin:4px 0;padding-left:18px}.det li{margin:4px 0}
+.muted{color:var(--sub);font-size:13px}
+.sample{display:inline-block;background:#fff3c4;color:#6b5200;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.hide-s{display:none}th,td{padding:8px 6px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Agreenくん 管理画面</h1>
+  <div class="conn">
+    <input id="url" placeholder="データURL（Apps Scriptのウェブアプリ URL）" aria-label="データURL">
+    <input id="key" class="k" type="password" placeholder="パスワード" aria-label="パスワード">
+    <button id="load">読み込む</button><button id="sampleBtn" class="g">サンプルを見る</button>
+  </div>
+  <div class="state" id="state">データURLとパスワードを入れて「読み込む」を押してください。</div>
+</header>
+<main>
+  <div class="kpi" id="kpi"></div>
+  <h2>プレイヤーごとの状況 <span class="muted">（行を押すと間違えた問題が出ます）</span></h2>
+  <div class="card scroll"><table><thead><tr><th>名前</th><th class="hide-s">最終プレイ</th><th>いまの場所</th><th class="n">クレジット</th><th class="n">回答</th><th class="n">正答率</th><th class="n">間違い</th></tr></thead><tbody id="players"></tbody></table></div>
+  <h2>よく間違えられている問題</h2>
+  <div class="tools"><label>対象 <select id="who"></select></label><span class="muted">2回以上出た問題を、不正解率の高い順に並べています</span></div>
+  <div class="card scroll"><table><thead><tr><th>問題</th><th class="n">出題</th><th class="n">不正解</th><th>不正解率</th></tr></thead><tbody id="hard"></tbody></table></div>
+  <h2>最近の記録</h2>
+  <div class="card scroll"><table><thead><tr><th class="hide-s">時刻</th><th>名前</th><th>種類</th><th>内容</th><th>結果</th></tr></thead><tbody id="recent"></tbody></table></div>
+</main>
+<script>
+{
+const NAMES={okita:'大北さん',doi:'土居さん',yoshimi:'吉見さん',ike:'井家さん',miyamoto:'宮本さん',goju:'豪珠さん',tateishi:'立石さん',ono:'小埜',guest:'ゲスト'};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=p=>NAMES[p]||p;
+const fmt=t=>{const d=new Date(t);return isNaN(d)?esc(t):`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+let rows=[],open=null,isSample=false;
+try{$('url').value=localStorage.getItem('agadm-url')||'';$('key').value=localStorage.getItem('agadm-key')||''}catch(e){}
+function sample(){
+  const ps=Object.keys(NAMES).filter(p=>p!=='guest'),qs=['「Scope2」とは？','JCM（二国間クレジット制度）とは？','次のうち、Scope3に当たるのは？','GX-ETSの対象となる事業者は？','「追加性」とは？','メタンの温室効果は、CO₂の何倍？','中干し期間の延長は、なぜメタンを減らせる？','「レジストリ」とは？'];
+  const out=[];let t=Date.now()-86400000*3;
+  ps.forEach((p,pi)=>{let day=1;for(let i=0;i<12+pi*3;i++){t+=600000*(1+(i*7+pi)%5);const qi=(i*3+pi)%qs.length,ok=((i+pi*2)%4)!==0;out.push([new Date(t).toISOString(),p,'クエスト',qi,qs[qi],ok?'正解':'不正解',ok?'（正しい答え）':'（選んだ答え）','（正しい答え）',day,['北海道','青森','岩手','宮城','山形','福島','新潟','富山','石川','福井','岐阜','長野','群馬','栃木','茨城','千葉','東京','埼玉','神奈川','山梨'][Math.min(19,Math.floor(i/2)+pi)],Math.round(30+i*12.3),80]);if(i%3==2)day++}});
+  return out;
+}
+function render(){
+  const R=rows.filter(r=>r[2]==='クエスト'||r[2]==='ご当地');
+  const players={};
+  rows.forEach(r=>{const p=r[1]||'guest';const o=players[p]=players[p]||{p,n:0,ok:0,ng:[],last:r,go:0};o.last=r;if(r[2]==='ゲームオーバー')o.go++;});
+  R.forEach(r=>{const o=players[r[1]||'guest'];o.n++;if(r[5]==='正解')o.ok++;else o.ng.push(r)});
+  const total=R.length,okc=R.filter(r=>r[5]==='正解').length,go=rows.filter(r=>r[2]==='ゲームオーバー').length;
+  $('kpi').innerHTML=[[Object.keys(players).length,'遊んだ人'],[total,'回答数'],[total?Math.round(okc/total*100)+'%':'—','全体の正答率'],[go,'ゲームオーバー']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+  const list=Object.values(players).sort((a,b)=>String(b.last[0]).localeCompare(String(a.last[0])));
+  $('players').innerHTML=list.length?list.map(o=>{const l=o.last,rate=o.n?Math.round(o.ok/o.n*100)+'%':'—';
+    let h=`<tr class="pl" data-p="${esc(o.p)}"><td><b>${esc(nm(o.p))}</b>${o.go?` <span class="muted">（GAME OVER ${o.go}回）</span>`:''}</td><td class="hide-s">${fmt(l[0])}</td><td>${esc(l[8])}日目・${esc(l[9])}</td><td class="n">${esc(l[10])} kg</td><td class="n">${o.n}</td><td class="n">${rate}</td><td class="n ${o.ng.length?'ng':''}">${o.ng.length}</td></tr>`;
+    if(open===o.p)h+=`<tr class="det"><td colspan="7">${o.ng.length?`<ul>${o.ng.slice().reverse().map(r=>`<li>${esc(r[4])}<br><span class="muted">選んだ答え：${esc(r[6])}　／　正解：${esc(r[7])}（${fmt(r[0])}）</span></li>`).join('')}</ul>`:'<span class="muted">間違えた問題はありません。</span>'}</td></tr>`;
+    return h}).join(''):'<tr><td colspan="7" class="muted">まだ記録がありません。</td></tr>';
+  document.querySelectorAll('tr.pl').forEach(tr=>tr.onclick=()=>{open=open===tr.dataset.p?null:tr.dataset.p;render()});
+  const w=$('who').value||'all';
+  $('who').innerHTML=`<option value="all">全員</option>`+Object.keys(players).map(p=>`<option value="${esc(p)}">${esc(nm(p))}</option>`).join('');$('who').value=players[w]?w:'all';
+  const agg={};R.filter(r=>$('who').value==='all'||r[1]===$('who').value).forEach(r=>{const k=r[3]+'|'+r[4];const a=agg[k]=agg[k]||{q:r[4],c:r[7],n:0,ng:0};a.n++;if(r[5]!=='正解')a.ng++});
+  const hard=Object.values(agg).filter(a=>a.n>=2&&a.ng>0).sort((a,b)=>b.ng/b.n-a.ng/a.n||b.n-a.n).slice(0,30);
+  $('hard').innerHTML=hard.length?hard.map(a=>{const p=Math.round(a.ng/a.n*100);return `<tr><td>${esc(a.q)}<br><span class="muted">正解：${esc(a.c)}</span></td><td class="n">${a.n}</td><td class="n">${a.ng}</td><td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="n">${p}%</span></div></td></tr>`}).join(''):'<tr><td colspan="4" class="muted">まだ十分なデータがありません。</td></tr>';
+  $('recent').innerHTML=rows.slice(-40).reverse().map(r=>`<tr><td class="hide-s">${fmt(r[0])}</td><td>${esc(nm(r[1]))}</td><td>${esc(r[2])}</td><td>${esc(r[4])}</td><td class="${r[5]==='正解'?'ok':r[5]==='不正解'?'ng':''}">${esc(r[5]||'')}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">まだ記録がありません。</td></tr>';
+}
+async function load(){
+  const url=$('url').value.trim(),key=$('key').value;
+  if(!url){$('state').textContent='データURLを入れてください。';return}
+  try{localStorage.setItem('agadm-url',url);localStorage.setItem('agadm-key',key)}catch(e){}
+  $('state').textContent='読み込み中…';
+  try{const r=await fetch(url+(url.includes('?')?'&':'?')+'key='+encodeURIComponent(key));const j=await r.json();
+    if(j.error){$('state').textContent='パスワードが違います。';return}
+    rows=j.rows||[];isSample=false;open=null;render();$('state').textContent=`${rows.length}件の記録を読み込みました（${new Date().toLocaleTimeString('ja-JP')}）`;
+  }catch(e){$('state').textContent='読み込めませんでした。URLとウェブアプリの公開設定（アクセス：全員）を確認してください。'}
+}
+$('load').onclick=load;
+$('sampleBtn').onclick=()=>{rows=sample();isSample=true;open=null;render();$('state').innerHTML='<span class="sample">サンプルデータ</span> 実際の記録ではありません。';};
+$('who').onchange=render;
+render();
+if($('url').value&&$('key').value)load();
+}
+</script>
+</body>
+</html>
