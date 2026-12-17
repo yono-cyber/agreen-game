@@ -1412,7 +1412,8 @@ function modal(title,body,opts,cls=''){
   $('box').querySelector('button:not([disabled])')?.focus();
 }
 const LOG_URL='https://script.google.com/macros/s/AKfycbzs17xi03VNTJEIfCDQ46NsXtMRkl72pKZsR9ghvQ_Jx-t3VsfUYxlj_Pd9E0zN2yxKCA/exec';
-function track(o){if(!LOG_URL)return;try{fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({p:pid()||'guest',day:S.day,pref:STOPS[S.loc][0],cr:Math.round(S.cr*100)/100,hp:S.hp},o))})}catch(e){}}
+let PN='';try{PN=localStorage.getItem('agreen-player-name')||''}catch(e){}
+function track(o){if(!LOG_URL)return;try{fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({p:PLAYERS[pid()]?pid():(PN||'guest'),day:S.day,pref:STOPS[S.loc][0],cr:Math.round(S.cr*100)/100,hp:S.hp},o))})}catch(e){}}
 function die(why){
   track({t:'ゲームオーバー',q:why});
   S.dead=true;try{localStorage.removeItem(KEY())}catch(e){};render();
@@ -1682,10 +1683,15 @@ let ready=false;
 function save(){if(!ready||S.dead)return;try{localStorage.setItem(KEY(),JSON.stringify({S,name:$('nm').value}))}catch(e){}}
 function boot(){
   const p=PLAYERS[pid()];
-  $('who').textContent=p?`${p}さん専用・進み具合は自動で保存されます`:'進み具合はこの端末に自動で保存されます';
+  $('who').textContent=p?`${p}さん専用・進み具合は自動で保存されます`:(PN?`${PN}さん・`:'')+'進み具合はこの端末に自動で保存されます';
   let sv=null;try{sv=JSON.parse(localStorage.getItem(KEY()))}catch(e){}
   reset();
-  const start=()=>{ready=true;render()};
+  const go=()=>{ready=true;render()};
+  const start=()=>{if(p||PN)return go();
+    modal('お名前を教えてください','<p>回答の記録に使います（ニックネームでもOK）。この端末では次から聞きません。</p><input id="pname" maxlength="20" placeholder="例：小埜" style="font:16px inherit;width:100%;padding:10px;border-radius:8px;border:2px solid #16231c;min-height:44px">',[{t:'はじめる',f:()=>{}}]);
+    const b=$('box').querySelector('.opts button'),i=$('pname');i.focus();
+    b.onclick=()=>{const v=i.value.trim().slice(0,20);if(!v){i.focus();return}PN=v;try{localStorage.setItem('agreen-player-name',v)}catch(e){}$('who').textContent=`${v}さん・進み具合はこの端末に自動で保存されます`;$('ov').classList.remove('on');go()};
+    i.onkeydown=e=>{if(e.key==='Enter')b.click()};};
   if(sv&&sv.S&&!sv.S.dead){
     modal('つづきから遊びますか？',`<p>前回のつづき（${sv.S.day}日目・${STOPS[sv.S.loc][0]}・クレジット ${kg(sv.S.cr)}）から始めますか？</p>`,[
       {t:'つづきから',f:()=>{S=sv.S;if(sv.name)$('nm').value=sv.name;log('つづきから再開した','good');start()}},
